@@ -4,6 +4,10 @@ The build uses Lean 4.35.0-rc3 and no external packages. The strict verification
 
 The only accepted axioms are `propext`, `Classical.choice`, and `Quot.sound`. The audit separately prints the dependencies of the concrete main theorems, the finite pairing lemma, Claim 1, the insensitivity argument, and the finite-sum equivalence. There are no intentionally unfinished proof declarations. The audit inventory does not include inaccessible private declarations separately; kernel replay checks the environment.
 
+## Local verification record
+
+On 15 December 2026, the proof snapshot [cee0fc5](https://github.com/janhubicka/lean-gowers/commit/cee0fc5fbf57f538ae44b3b41e2b4de1eada2341) passed the clean build, seven-module reachability check, transitive axiom audit of 691 visible project declarations, and fresh kernel replay. The named endpoints use only the three classical axioms listed above. This records a local check; no passing hosted CI run or author acceptance is asserted.
+
 ## Correspondence boundaries
 
 The public concrete theorem is the full relative finite-colour FINₖ theorem, not a theorem about an assumed block model. The geometric model and its lower-rank fields are constructed, rather than postulated.

@@ -140,14 +140,15 @@ theorem top_append {B : BlockSeq (k+1)} {z v : Word}
     rwa [Nat.max_eq_left (by omega)] at hh
 
 /-- Concrete decomposition of a padded generator and its lower-rank suffixes. -/
-theorem padding_decomp (B : BlockSeq (k+1)) (hk : 0<k)
+theorem padding_decomp_with_span (B : BlockSeq (k+1)) (hk : 0<k)
     (m : Alphabet (k+1) → Nat) :
     ∃ D : BlockSeq (k+1), B.Subseq D ∧
     ∀ a x v : Alphabet (k+1), fullSpan D x → lowSpan D v →
       finish x.val<start v.val → (a=zeroWord ∨ finish a.val<start x.val) →
       ∃ p t t' : Alphabet (k+1), Rank (k+1) p.val ∧ topSpan B t ∧ topSpan B t' ∧
         m p<start t.val ∧ m p<start t'.val ∧
-        plus a x=plus p t ∧ plus (plus a x) v=plus p t' := by
+        plus a x=plus p t ∧ plus (plus a x) v=plus p t' ∧
+        (a = zeroWord → fullSpan B p) := by
   obtain ⟨D,u,z,hD,hpad⟩ := padded_sequence B hk m
   refine ⟨D,hD,?_⟩
   intro a x v hx hv hxo ha
@@ -240,7 +241,7 @@ theorem padding_decomp (B : BlockSeq (k+1)) (hk : 0<k)
   have hpv : Before p.val v.val := before_add_left (before_add_left hav hsv) huv
   have hpt : Before p.val t.val := before_add_right hpz hpw
   have hpt' : Before p.val t'.val := before_add_right hpt hpv
-  refine ⟨p,t,t',hpR,htR,ht'R,by rw [hstart]; exact hmp,by rw [hstart',hstart]; exact hmp,?_,?_⟩
+  refine ⟨p,t,t',hpR,htR,ht'R,by rw [hstart]; exact hmp,by rw [hstart',hstart]; exact hmp,?_,?_,?_⟩
   · apply Subtype.ext
     rw [plus_val hax,plus_val hpt]
     change add a.val x.val=add pword tword
@@ -254,6 +255,40 @@ theorem padding_decomp (B : BlockSeq (k+1)) (hk : 0<k)
     rw [hxEq]
     unfold pword tword
     simp only [add_assoc]
+
+  · intro ha0
+    have hazero : a.val = zero := congrArg Subtype.val ha0
+    have hpword : p.val = add s (u n).val := by
+      change add (add a.val s) (u n).val = _
+      rw [hazero]
+      apply Word.ext
+      intro i
+      change (0 + s.val i) + (u n).val.val i = s.val i + (u n).val.val i; omega
+    change B.Span (k+1) p.val
+    rw [hpword]
+    rcases hs with hs0 | ⟨j,hj,hjk,hsj⟩
+    · rw [hs0]
+      have he : add zero (u n).val = (u n).val := by
+        apply Word.ext
+        intro i
+        change 0 + (u n).val.val i = (u n).val.val i; omega
+      rwa [he]
+    · have hsum := B.span_add (B.span_mono hD hsj) hu hsu
+      rwa [Nat.max_eq_right hjk] at hsum
+
+theorem padding_decomp (B : BlockSeq (k+1)) (hk : 0<k)
+    (m : Alphabet (k+1) → Nat) :
+    ∃ D : BlockSeq (k+1), B.Subseq D ∧
+    ∀ a x v : Alphabet (k+1), fullSpan D x → lowSpan D v →
+      finish x.val<start v.val → (a=zeroWord ∨ finish a.val<start x.val) →
+      ∃ p t t' : Alphabet (k+1), Rank (k+1) p.val ∧ topSpan B t ∧ topSpan B t' ∧
+        m p<start t.val ∧ m p<start t'.val ∧
+        plus a x=plus p t ∧ plus (plus a x) v=plus p t' := by
+  obtain ⟨D,hD,hpad⟩ := padding_decomp_with_span B hk m
+  refine ⟨D,hD,?_⟩
+  intro a x v hx hv hxo ha
+  obtain ⟨p,t,t',hp,ht,ht',hm,hm',he,he',_⟩ := hpad a x v hx hv hxo ha
+  exact ⟨p,t,t',hp,ht,ht',hm,hm',he,he'⟩
 
 theorem homogeneous_transport (hk : 0<k) (ih : Gowers.Pigeonhole (model k) r)
     (B : BlockSeq (k+1)) (f : Alphabet (k+1) → Fin r) :

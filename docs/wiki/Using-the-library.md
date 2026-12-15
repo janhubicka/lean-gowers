@@ -14,8 +14,8 @@ To use the theorem, open a Lean file in the project:
 ```lean
 import Gowers
 
-#check Gowers.Concrete.gowers_fin
-#check Gowers.Concrete.gowers_fin_absolute
+#check Gowers.Concrete.Paper.gowers_fin_exact
+#check Gowers.Concrete.Paper.gowers_fin_absolute_exact
 #check Gowers.Concrete.BlockSeq.span_iff_finite_sums
 ```
 

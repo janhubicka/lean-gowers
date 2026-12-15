@@ -1,0 +1,7 @@
+name = "lean-gowers"
+version = "0.1.0"
+defaultTargets = ["Gowers"]
+moreLeanArgs = ["-DwarningAsError=true"]
+
+[[lean_lib]]
+name = "Gowers"

@@ -1,0 +1,33 @@
+import Gowers
+import Lean
+
+/-! Audit every visible declaration from the project's imported modules.
+In addition to the public endpoints, this checks auxiliary definitions,
+theorems, and generated constants. Kernel replay checks private declarations
+as well. -/
+
+open Lean Elab Command
+
+run_cmd do
+  let env ← getEnv
+  let modules := env.allImportedModuleNames
+  let allowed : List Name := [`propext, `Classical.choice, `Quot.sound]
+  let mut count : Nat := 0
+  for (name, _) in env.constants.toList do
+    if let some idx := env.getModuleIdxFor? name then
+      if (`Gowers).isPrefixOf modules[idx.toNat]! then
+        count := count + 1
+        let axioms ← collectAxioms name
+        for ax in axioms do
+          unless allowed.contains ax do
+            throwError "Unexpected axiom {ax} in {name}"
+  if count == 0 then
+    throwError "No Gowers declarations audited"
+  logInfo m!"Audited {count} visible Gowers declarations; only standard classical axioms."
+
+#print axioms Gowers.Concrete.gowers_fin
+#print axioms Gowers.Concrete.gowers_fin_absolute
+#print axioms Gowers.finite_pairing
+#print axioms Gowers.pairing
+#print axioms Gowers.lower_insensitivity
+#print axioms Gowers.Concrete.BlockSeq.span_iff_finite_sums

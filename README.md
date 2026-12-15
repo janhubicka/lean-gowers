@@ -8,8 +8,8 @@ Lean 4 companion to Jan Hubička's *A combinatorial proof of Gowers's FINₖ the
 
 Import `Gowers`. The two public endpoints are:
 
-- `Gowers.Concrete.gowers_fin`: every finite colouring of FINₖ has an infinite monochromatic block subsequence of any prescribed infinite block sequence.
-- `Gowers.Concrete.gowers_fin_absolute`: the ordinary statement, without a prescribed sequence.
+- `Gowers.Concrete.Paper.gowers_fin_exact`: every finite colouring of FINₖ has an infinite monochromatic block subsequence of any prescribed infinite block sequence.
+- `Gowers.Concrete.Paper.gowers_fin_absolute_exact`: the ordinary statement, without a prescribed sequence.
 
 The `k` and `r` parameters are arbitrary positive natural numbers. The proof uses `Fin r` colours directly throughout the rank induction. The concrete finite-sum interpretation is checked by `Gowers.Concrete.BlockSeq.span_iff_finite_sums`. There are no remaining abstract model assumptions in the public theorem.
 
@@ -33,10 +33,11 @@ The latter checks a clean source build, import reachability, the transitive axio
 | `Gowers.Combinatorial` | Largeness, shift-colourings, lower-rank stabilization, finite witnesses and Baumgartner's selections |
 | `Gowers.Decomposition` | Finite sums and last-unreduced-block/pair decompositions |
 | `Gowers.ConcreteModel` | Concrete realization of the abstract block-space interface |
-| `Gowers.LowerGeometry` | Lower-rank transport, padding, induction and public theorem |
-| `Gowers.PaperStatements` | Concrete statements of Facts 3–5 and Lemma 7 |
+| `Gowers.LowerGeometry` | Lower-rank transport and padding |
+| `Gowers.PaperStatements` | Concrete largeness facts and shift-colouring lemma |
+| `Gowers.Exact` | Exact local insensitivity, finite witnesses, selections and final rank induction |
 
-For the correspondence with the paper, see [Formalised statements](docs/wiki/Formalised-statements.md). The development uses some equivalent or stronger intermediate bookkeeping formulations; it does not claim a line-by-line formalisation.
+For the correspondence with the paper, see [Formalised statements](docs/wiki/Formalised-statements.md). Every validation mark in the manuscript refers to a concrete theorem with the printed hypotheses and conclusion. Finite lists represent finite sets, and total functions represent shift-colourings by restriction to the indicated span. Internal proof bookkeeping need not agree line by line with the article.
 
 ## AI disclosure and licence
 

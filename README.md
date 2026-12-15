@@ -2,7 +2,7 @@
 
 Lean 4 companion to Jan Hubička's *A combinatorial proof of Gowers's FINₖ theorem*.
 
-[Manuscript](https://github.com/janhubicka/Gowers) · [Reader's guide](docs/wiki/README.md) · [GitHub Wiki](https://github.com/janhubicka/lean-gowers/wiki)
+[Reader's guide](docs/wiki/README.md) · [GitHub Wiki](https://github.com/janhubicka/lean-gowers/wiki)
 
 ## The theorem
 
@@ -34,6 +34,7 @@ The latter checks a clean source build, import reachability, the transitive axio
 | `Gowers.Decomposition` | Finite sums and last-unreduced-block/pair decompositions |
 | `Gowers.ConcreteModel` | Concrete realization of the abstract block-space interface |
 | `Gowers.LowerGeometry` | Lower-rank transport, padding, induction and public theorem |
+| `Gowers.PaperStatements` | Concrete statements of Facts 3–5 and Lemma 7 |
 
 For the correspondence with the paper, see [Formalised statements](docs/wiki/Formalised-statements.md). The development uses some equivalent or stronger intermediate bookkeeping formulations; it does not claim a line-by-line formalisation.
 

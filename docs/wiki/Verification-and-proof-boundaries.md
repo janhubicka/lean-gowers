@@ -6,7 +6,7 @@ The only accepted axioms are `propext`, `Classical.choice`, and `Quot.sound`. Th
 
 ## Local verification record
 
-On 15 December 2026, the proof snapshot [cee0fc5](https://github.com/janhubicka/lean-gowers/commit/cee0fc5fbf57f538ae44b3b41e2b4de1eada2341) passed the clean build, seven-module reachability check, transitive axiom audit of 691 visible project declarations, and fresh kernel replay. The named endpoints use only the three classical axioms listed above. This records a local check; no passing hosted CI run or author acceptance is asserted.
+On 15 December 2026, the proof snapshot [1d5e106](https://github.com/janhubicka/lean-gowers/commit/1d5e1062ab9e218d863b2c925c7b250209d3fa57) passed the clean build, eight-module reachability check, transitive axiom audit of 699 visible project declarations, and fresh kernel replay. The named endpoints use only the three classical axioms listed above. The concrete paper statement wrappers for Facts 3–5 and Lemma 7 are included in this audit. This records a local check; no passing hosted CI run or author acceptance is asserted.
 
 ## Correspondence boundaries
 

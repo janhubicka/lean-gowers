@@ -35,3 +35,11 @@ run_cmd do
 #print axioms Gowers.Concrete.Paper.large_above
 #print axioms Gowers.Concrete.Paper.large_finite_cover
 #print axioms Gowers.Concrete.Paper.large_shift_exists
+#print axioms Gowers.Concrete.Paper.tails_constant
+#print axioms Gowers.Concrete.Paper.lemma10
+#print axioms Gowers.Concrete.Paper.lemma11
+#print axioms Gowers.Concrete.Paper.claim1
+#print axioms Gowers.Concrete.Paper.first_selection_exact
+#print axioms Gowers.Concrete.Paper.second_selection_exact
+#print axioms Gowers.Concrete.Paper.gowers_fin_exact
+#print axioms Gowers.Concrete.Paper.gowers_fin_absolute_exact

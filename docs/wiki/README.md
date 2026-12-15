@@ -10,4 +10,4 @@ This wiki accompanies Jan Hubička's *A combinatorial proof of Gowers's FINₖ t
 - [AI disclosure and licence](AI-disclosure-and-licence.md)
 - [Publishing](Publishing.md) — maintain and publish this wiki
 
-The public entry point is `Gowers.Concrete.gowers_fin`, with ordinary classical axioms and no additional mathematical assumptions beyond those in the theorem. No Mathlib dependency is required.
+The public entry point is `Gowers.Concrete.Paper.gowers_fin_exact`, with ordinary classical axioms and no additional mathematical assumptions beyond those in the theorem. No Mathlib dependency is required.

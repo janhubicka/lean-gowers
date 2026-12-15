@@ -4,6 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 lake clean
 logdir=.lake/gowers-release-audit
+rm -rf "$logdir"
 mkdir -p "$logdir"
 lake env lean --version | tee "$logdir/toolchain.log"
 python3 scripts/check_module_graph.py | tee "$logdir/module-graph.log"

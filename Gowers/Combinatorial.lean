@@ -370,10 +370,13 @@ theorem lower_insensitivity (L : LowerGeometry M r) {c h : W → Fin r} {b : B}
 /-- Finite witnesses for Baumgartner's pairing lemma (Lemma 11).
 The list represents a finite set; its order and multiplicities are immaterial.
 All elements of the list lie in the prescribed subspace. -/
-theorem finite_pairing {c g : W → Fin r} {b p : B}
-    (hg : LargeShift M c g b) (hr : RightInsensitive M c b)
+theorem finite_pairing_core {c g : W → Fin r} {b p : B}
     (hp : M.le p b) (F : List W)
-    (hF : ∀ a ∈ F, ∀ x, M.span p x → a = M.zero ∨ M.finish a < M.start x) :
+    (hg : Large M (Realizes M c g F) b)
+    (hr : ∀ a ∈ F, ∀ d x v, M.span p d → M.span p x →
+      M.finish d < M.start x →
+      (v = M.zero ∨ (M.low p v ∧ M.finish x < M.start v)) →
+      c (M.add (M.add (M.add a d) x) v) = c (M.add (M.add a d) x)) :
     ∃ E : List W, (∀ d ∈ E, M.span p d) ∧
       ∀ x, M.span p x → (∀ d ∈ E, M.finish d < M.start x) →
         ∃ d ∈ E, ∀ a ∈ F, c (M.add a (M.add d x)) = g a := by
@@ -426,33 +429,44 @@ theorem finite_pairing {c g : W → Fin r} {b p : B}
   have ho (n : Nat) : M.finish (x n) < M.start (x (n+1)) :=
     (pick_spec (M.finish (x n))).2.1
   obtain ⟨q, hq, hdecomp⟩ := M.pairs p x hx ho
-  obtain ⟨y, hy, hyF⟩ := hg F q (M.trans hq hp)
+  obtain ⟨y, hy, hyF⟩ := hg q (M.trans hq hp)
   obtain ⟨n,d,v,hd,hdf,hdo,hyEq,hv⟩ := hdecomp y hy
   have hbad := (pick_spec (M.finish (x (2*n)))).2.2 d
     ((mem_E _ _).mpr ⟨hd,hdf⟩)
   apply hbad
   intro a ha
-  have haf : M.finish a ≤ M.finish (x (2*n)) := by
-    rcases hF a ha (x (2*n)) (hx _) with h | h
-    · rw [h, M.zero_finish]
-      exact Nat.zero_le _
-    · have := M.span_finish (hx (2*n))
-      omega
-  have hadd := M.add_finish a d
-  have hpre : M.finish (M.add a d) < M.start (x (2*n+1)) := by
-    have := ho (2*n)
-    omega
-  have hv' : v = M.zero ∨ (M.low b v ∧ M.finish (x (2*n+1)) < M.start v) := by
-    rcases hv with hv | ⟨hv,hvord⟩
-    · exact Or.inl hv
-    · exact Or.inr ⟨M.low_mono hp hv,hvord⟩
   calc
     c (M.add a (M.add d (x (2*n+1)))) =
         c (M.add (M.add a d) (x (2*n+1))) := by rw [M.assoc]
     _ = c (M.add (M.add (M.add a d) (x (2*n+1))) v) :=
-      (right_remove M hr (M.add a d) (x (2*n+1)) v (M.span_mono hp (hx (2*n+1))) hv' (Or.inr hpre)).symm
+      (hr a ha d (x (2*n+1)) v hd (hx (2*n+1)) hdo hv).symm
     _ = c (M.add a y) := by rw [hyEq, ← M.assoc, ← M.assoc]
     _ = g a := (hyF a ha).2
+
+theorem finite_pairing {c g : W → Fin r} {b p : B}
+    (hg : LargeShift M c g b) (hr : RightInsensitive M c b)
+    (hp : M.le p b) (F : List W)
+    (hF : ∀ a ∈ F, ∀ x, M.span p x → a = M.zero ∨ M.finish a < M.start x) :
+    ∃ E : List W, (∀ d ∈ E, M.span p d) ∧
+      ∀ x, M.span p x → (∀ d ∈ E, M.finish d < M.start x) →
+        ∃ d ∈ E, ∀ a ∈ F, c (M.add a (M.add d x)) = g a := by
+  apply finite_pairing_core M hp F (hg F)
+  intro a ha d x v hd hx hdo hv
+  have haord := hF a ha d hd
+  have haf : M.finish a ≤ M.finish d := by
+    rcases haord with h | h
+    · rw [h,M.zero_finish]
+      exact Nat.zero_le _
+    · have := M.span_finish hd
+      omega
+  have hpre : M.finish (M.add a d) < M.start x := by
+    have := M.add_finish a d
+    omega
+  have hv' : v = M.zero ∨ (M.low b v ∧ M.finish x < M.start v) := by
+    rcases hv with hv | ⟨hv,ho⟩
+    · exact Or.inl hv
+    · exact Or.inr ⟨M.low_mono hp hv,ho⟩
+  exact right_remove M hr (M.add a d) x v (M.span_mono hp hx) hv' (Or.inr hpre)
 
 /-- Claim 1: a full block preserving every shift-colour in a finite list,
 arbitrarily far out in the original sequence. -/

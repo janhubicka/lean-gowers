@@ -1,1 +1,1 @@
-import Gowers.LowerGeometry
+import Gowers.PaperStatements

@@ -19,4 +19,4 @@ The following differences from the manuscript are deliberate:
 - The finite pairing lemma uses a list of full-block candidates with bounded support, and states the colour equality for ordered sums. In the concrete geometry the ordering of the prefixes follows from the hypotheses; the finite witness argument does not assume the former direct-pairing claim.
 - The rank induction applies directly to `Fin r`; there is no reduction to two colours.
 
-The hidden discussion of earlier proofs and optional tree formulations are outside the companion's scope. This is a classical formalisation, not a reverse-mathematical strength analysis. No claim of author-approved statement correspondence or a tagged arXiv release is made yet.
+The companion covers the FINₖ theorem in the paper. This is a classical formalisation, not a reverse-mathematical strength analysis. No claim of author-approved statement correspondence or a tagged arXiv release is made yet.

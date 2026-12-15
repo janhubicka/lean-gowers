@@ -31,3 +31,7 @@ run_cmd do
 #print axioms Gowers.pairing
 #print axioms Gowers.lower_insensitivity
 #print axioms Gowers.Concrete.BlockSeq.span_iff_finite_sums
+#print axioms Gowers.Concrete.Paper.large_eventual
+#print axioms Gowers.Concrete.Paper.large_above
+#print axioms Gowers.Concrete.Paper.large_finite_cover
+#print axioms Gowers.Concrete.Paper.large_shift_exists

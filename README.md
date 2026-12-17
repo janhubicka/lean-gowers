@@ -1,6 +1,6 @@
 # lean-gowers
 
-Lean 4 companion to Jan Hubička's *A combinatorial proof of Gowers's FINₖ theorem*.
+Lean 4 companion to Jan Hubička's [*A combinatorial proof of Gowers's FINₖ theorem*](https://arxiv.org/abs/2612.25362) (arXiv:2612.25362).
 
 [Reader's guide](docs/wiki/README.md) · [GitHub Wiki](https://github.com/janhubicka/lean-gowers/wiki)
 
@@ -43,6 +43,6 @@ For the correspondence with the paper, see [Formalised statements](docs/wiki/For
 
 The original mathematical proof was obtained by Jan Hubička without AI assistance. The Lean development was prepared with assistance from OpenAI's ChatGPT 6.2 (Sol and Astra), building on the existing formalization in the manuscript repository. AI assisted with Lean definitions, proofs, the revised finite-witness argument, verification scripts and documentation. Lean's kernel checks the resulting declarations. The author remains responsible for the mathematical statements and their correspondence with the paper.
 
-The software is licensed under [Apache-2.0](LICENSE), following the setup of lean-BANANA. The article is separate. Cite the article and the exact software revision (see [CITATION.cff](CITATION.cff)).
+The software is licensed under [Apache-2.0](LICENSE). The article is separate. Cite the article and the exact software revision (see [CITATION.cff](CITATION.cff)).
 
-This is a release candidate for the arXiv companion; no final release tag or author acceptance is asserted.
+The paper's validation marks and its ancillary files refer to the [checked source revision](https://github.com/janhubicka/lean-gowers/tree/84aa5401ad76d37eef2a552e4af660448b3a0345). The v0.1.0 companion retains those proof sources.

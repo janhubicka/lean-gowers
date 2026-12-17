@@ -19,6 +19,6 @@ import Gowers
 #check Gowers.Concrete.BlockSeq.span_iff_finite_sums
 ```
 
-## Preparing an arXiv companion
+## Archived companion
 
-When the author has reviewed the correspondence, tag the exact checked source revision. To produce a source archive from that tag, run `git archive --format=zip --prefix=lean-gowers/ -o lean-gowers.zip <tag>`. Supply the archive alongside the article as appropriate. All proof sources, build configuration, documentation and verification scripts are version-controlled. Generated .olean files and the toolchain itself should not be included. The archive is reproducible with the pinned toolchain; it is not intended to be a standalone Lean compiler distribution.
+The Lean sources accompany [arXiv:2612.25362v1](https://arxiv.org/abs/2612.25362v1) as ancillary files. The manuscript pins revision `84aa5401ad76d37eef2a552e4af660448b3a0345`. To obtain the identical checked proof files directly from Git, use `git archive --format=zip --prefix=lean-gowers/ -o lean-gowers.zip 84aa5401ad76d37eef2a552e4af660448b3a0345`. All proof sources, build configuration, documentation and verification scripts are version-controlled. Generated .olean files and the toolchain itself should not be included. The archive is reproducible with the pinned toolchain; it is not intended to be a standalone Lean compiler distribution.

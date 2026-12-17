@@ -1,6 +1,6 @@
 # Gowers — Lean formalisation
 
-This wiki accompanies Jan Hubička's *A combinatorial proof of Gowers's FINₖ theorem*. It guides readers through the exact finite-colour theorem and the formalized combinatorial proof.
+This wiki accompanies Jan Hubička's [*A combinatorial proof of Gowers's FINₖ theorem*](https://arxiv.org/abs/2612.25362) (arXiv:2612.25362). It guides readers through the exact finite-colour theorem and the formalized combinatorial proof.
 
 - [Formalised statements](Formalised-statements.md) — crosswalk to the article
 - [Proof architecture](Proof-architecture.md) — rank induction, insensitivity, finite witnesses and two selections

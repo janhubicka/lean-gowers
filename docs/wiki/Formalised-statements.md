@@ -1,6 +1,6 @@
 # Formalised statements
 
-The paper's validation marks link to the corresponding concrete declarations.
+The [paper's](https://arxiv.org/abs/2612.25362) validation marks link to the corresponding concrete declarations.
 The declaration names are authoritative; the paper pins a checked source revision.
 
 | Article | Lean declaration | Module |

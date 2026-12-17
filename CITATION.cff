@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the manuscript and exact version of this Lean formalisation when using this work."
+message: "Please cite the article and exact version of this Lean formalisation when using this work."
 title: "lean-gowers: Lean formalisation of Gowers's FIN_k theorem"
 type: software
 version: 0.1.0
@@ -11,6 +11,8 @@ license: Apache-2.0
 preferred-citation:
   type: unpublished
   title: "A combinatorial proof of Gowers's FIN_k theorem"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.25362"
   authors:
     - family-names: Hubička
       given-names: Jan
